@@ -38,7 +38,7 @@ const buttonVariants = cva(
         /* Marketing scale, and the largest in the set. 44px is the smallest
            comfortable tap target, so the landing page's one action sits right
            on it rather than shouting; the domain field above matches. */
-        xl: "h-11 gap-2 rounded-xl px-5 text-sm font-semibold",
+        xl: "h-11 gap-2 rounded-xl px-7 text-sm font-semibold",
         icon: "size-8",
         "icon-xs":
           "size-6 rounded-[min(var(--radius-md),10px)] [&_svg:not([class*='size-'])]:size-3",

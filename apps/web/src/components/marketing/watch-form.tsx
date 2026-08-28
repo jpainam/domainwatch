@@ -44,9 +44,14 @@ export function WatchForm() {
         />
       </div>
 
-      <Button type="submit" size="xl" disabled={pending} className="mt-3 w-full">
-        {pending ? "Opening Stripe…" : "Watch for $5/year"}
-      </Button>
+      {/* The button hugs its label rather than matching the field. Three
+          full-width boxes stacked — field, button, register — read as one
+          block of rectangles; letting this one shrink breaks the column. */}
+      <div className="mt-3 flex justify-center">
+        <Button type="submit" size="xl" disabled={pending}>
+          {pending ? "Opening Stripe…" : "Watch for $5/year"}
+        </Button>
+      </div>
 
       {/*
         Reserved space, so an error appearing doesn't shove the page down.
