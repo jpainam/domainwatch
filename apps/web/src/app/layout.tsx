@@ -15,9 +15,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Domainwatch — we'll watch that domain so you don't have to",
+  title: "Domainwatch — the domain you want is taken",
   description:
-    "Tell us the domain you're waiting on. We'll email you the moment it expires, enters deletion, or becomes available. $5 a year.",
+    "The domain you want is taken. We'll tell you the second it isn't — an email the moment it expires, enters deletion, or becomes available. $5 a year.",
 };
 
 export const viewport: Viewport = {

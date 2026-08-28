@@ -19,7 +19,7 @@ export function WatchForm() {
   const errorId = state.error ? "domain-error" : undefined;
 
   return (
-    <form action={formAction} className="mx-auto w-full max-w-md">
+    <form action={formAction} className="mx-auto w-full max-w-sm">
       <div className="relative">
         {/* Decorative: the field is already labelled, and the placeholder
             says what belongs in it. */}
@@ -40,7 +40,7 @@ export function WatchForm() {
           aria-label="Domain to watch"
           aria-invalid={state.error ? true : undefined}
           aria-describedby={errorId}
-          className="ease-haptic h-12 w-full rounded-[14px] border border-border bg-card pr-4 pl-11 text-base text-foreground shadow-card transition outline-none placeholder:text-muted-foreground/70 focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-destructive/25"
+          className="ease-haptic h-11 w-full rounded-xl border border-border bg-card pr-4 pl-11 text-[0.9375rem] text-foreground shadow-card transition outline-none placeholder:text-muted-foreground/70 focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-destructive/25"
         />
       </div>
 

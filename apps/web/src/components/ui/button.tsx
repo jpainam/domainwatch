@@ -35,9 +35,10 @@ const buttonVariants = cva(
         xs: "h-6 gap-1 rounded-[min(var(--radius-md),10px)] px-2 text-xs has-data-[icon=inline-end]:pr-1.5 has-data-[icon=inline-start]:pl-1.5 [&_svg:not([class*='size-'])]:size-3",
         sm: "h-7 gap-1 rounded-[min(var(--radius-md),12px)] px-2.5 text-[0.8rem] has-data-[icon=inline-end]:pr-1.5 has-data-[icon=inline-start]:pl-1.5 [&_svg:not([class*='size-'])]:size-3.5",
         lg: "h-9 gap-1.5 px-2.5 has-data-[icon=inline-end]:pr-2 has-data-[icon=inline-start]:pl-2",
-        /* Marketing scale. The landing page's one action uses it, so the CTA
-           matches the 48px height of the domain field beside it. */
-        xl: "h-12 gap-2.5 rounded-[14px] px-5 text-base font-semibold",
+        /* Marketing scale, and the largest in the set. 44px is the smallest
+           comfortable tap target, so the landing page's one action sits right
+           on it rather than shouting; the domain field above matches. */
+        xl: "h-11 gap-2 rounded-xl px-5 text-sm font-semibold",
         icon: "size-8",
         "icon-xs":
           "size-6 rounded-[min(var(--radius-md),10px)] [&_svg:not([class*='size-'])]:size-3",

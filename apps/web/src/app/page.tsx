@@ -27,11 +27,11 @@ export default async function Home({
         className="mb-6 h-16 w-auto"
       />
 
-      <h1 className="text-center text-4xl text-balance sm:text-5xl">
-        Waiting for a domain?
+      <h1 className="text-center text-3xl text-balance sm:text-4xl">
+        The domain you want is taken.
       </h1>
       <p className="mt-4 mb-10 text-center text-lg text-balance text-muted-foreground">
-        We&rsquo;ll watch it so you don&rsquo;t have to.
+        We&rsquo;ll tell you the second it isn&rsquo;t.
       </p>
 
       {watched ? <Confirmation sessionId={watched} /> : null}
