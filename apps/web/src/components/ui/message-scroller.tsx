@@ -1,7 +1,7 @@
 "use client";
 
 import { Button } from "@/components/ui/button";
-import { cn } from "@domainwatch/ui/lib/utils";
+import { cn } from "@/lib/utils";
 import {
   MessageScroller as MessageScrollerPrimitive,
   useMessageScroller,

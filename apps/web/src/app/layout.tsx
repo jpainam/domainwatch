@@ -1,12 +1,11 @@
-import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { DM_Sans, Geist_Mono } from "next/font/google";
 
-import Header from "@/components/header";
 import Providers from "@/components/providers";
 import "../globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const dmSans = DM_Sans({
+  variable: "--font-dm-sans",
   subsets: ["latin"],
 });
 
@@ -16,8 +15,14 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "domainwatch",
-  description: "domainwatch",
+  title: "Domainwatch — we'll watch that domain so you don't have to",
+  description:
+    "Tell us the domain you're waiting on. We'll email you the moment it expires, enters deletion, or becomes available. $5 a year.",
+};
+
+export const viewport: Viewport = {
+  themeColor: "#2b2b2b",
+  colorScheme: "dark",
 };
 
 export default function RootLayout({
@@ -26,16 +31,17 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
-      >
-        <Providers>
-          <div className="grid grid-rows-[auto_1fr] h-svh">
-            <Header />
-            {children}
-          </div>
-        </Providers>
+    // The font variables live on <html> because the base layer sets
+    // font-family there; scoping them to <body> leaves that rule invalid.
+    <html
+      lang="en"
+      suppressHydrationWarning
+      className={`${dmSans.variable} ${geistMono.variable}`}
+    >
+      {/* `dark` is pinned on the body: this product has one look, and the
+          `.dark *` variant makes it win regardless of the system setting. */}
+      <body className="antialiased dark">
+        <Providers>{children}</Providers>
       </body>
     </html>
   );

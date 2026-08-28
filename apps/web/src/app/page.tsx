@@ -1,47 +1,48 @@
-"use client";
-import { useQuery } from "@tanstack/react-query";
+import { Confirmation } from "@/components/marketing/confirmation";
+import { Register } from "@/components/marketing/register";
+import { WatchForm } from "@/components/marketing/watch-form";
 
-import { trpc } from "@/utils/trpc";
-
-const TITLE_TEXT = `
- ██████╗ ███████╗████████╗████████╗███████╗██████╗
- ██╔══██╗██╔════╝╚══██╔══╝╚══██╔══╝██╔════╝██╔══██╗
- ██████╔╝█████╗     ██║      ██║   █████╗  ██████╔╝
- ██╔══██╗██╔══╝     ██║      ██║   ██╔══╝  ██╔══██╗
- ██████╔╝███████╗   ██║      ██║   ███████╗██║  ██║
- ╚═════╝ ╚══════╝   ╚═╝      ╚═╝   ╚══════╝╚═╝  ╚═╝
-
- ████████╗    ███████╗████████╗ █████╗  ██████╗██╗  ██╗
- ╚══██╔══╝    ██╔════╝╚══██╔══╝██╔══██╗██╔════╝██║ ██╔╝
-    ██║       ███████╗   ██║   ███████║██║     █████╔╝
-    ██║       ╚════██║   ██║   ██╔══██║██║     ██╔═██╗
-    ██║       ███████║   ██║   ██║  ██║╚██████╗██║  ██╗
-    ╚═╝       ╚══════╝   ╚═╝   ╚═╝  ╚═╝ ╚═════╝╚═╝  ╚═╝
- `;
-
-export default function Home() {
-  const healthCheck = useQuery(trpc.healthCheck.queryOptions());
+export default async function Home({
+  searchParams,
+}: {
+  searchParams: Promise<{ watched?: string; canceled?: string }>;
+}) {
+  const { watched, canceled } = await searchParams;
 
   return (
-    <div className="container mx-auto max-w-3xl px-4 py-2">
-      <pre className="overflow-x-auto font-mono text-sm">{TITLE_TEXT}</pre>
-      <div className="grid gap-6">
-        <section className="rounded-lg border p-4">
-          <h2 className="mb-2 font-medium">API Status</h2>
-          <div className="flex items-center gap-2">
-            <div
-              className={`h-2 w-2 rounded-full ${healthCheck.data ? "bg-green-500" : "bg-red-500"}`}
-            />
-            <span className="text-sm text-muted-foreground">
-              {healthCheck.isLoading
-                ? "Checking..."
-                : healthCheck.data
-                  ? "Connected"
-                  : "Disconnected"}
-            </span>
-          </div>
-        </section>
-      </div>
-    </div>
+    // Centred while the page is short; once the register fills out, the column
+    // simply grows past the fold.
+    <main className="mx-auto flex min-h-svh max-w-2xl flex-col items-center justify-center px-5 py-20">
+      <h1 className="text-center text-4xl text-balance sm:text-5xl">
+        Waiting for a domain?
+      </h1>
+      <p className="mt-4 mb-10 text-center text-lg text-balance text-muted-foreground">
+        We&rsquo;ll watch it so you don&rsquo;t have to.
+      </p>
+
+      {watched ? <Confirmation sessionId={watched} /> : null}
+
+      {canceled ? (
+        <p
+          role="status"
+          className="mx-auto mb-6 text-center text-sm text-muted-foreground"
+        >
+          No charge made. The domain&rsquo;s still yours to watch whenever.
+        </p>
+      ) : null}
+
+      <WatchForm />
+
+      <p className="max-w-md text-center text-sm text-balance text-muted-foreground">
+        We&rsquo;ll email you if it expires, enters deletion, or becomes
+        available.
+      </p>
+
+      <Register />
+
+      <footer className="mt-20 text-center text-xs text-muted-foreground">
+        One domain, one year, five dollars. Cancel any time.
+      </footer>
+    </main>
   );
 }
