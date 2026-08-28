@@ -1,0 +1,3 @@
+{
+  "extends": "@domainwatch/config/tsconfig.base.json"
+}

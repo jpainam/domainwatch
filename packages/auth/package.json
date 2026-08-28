@@ -1,0 +1,24 @@
+{
+  "name": "@domainwatch/auth",
+  "type": "module",
+  "exports": {
+    ".": {
+      "default": "./src/index.ts"
+    },
+    "./*": {
+      "default": "./src/*.ts"
+    }
+  },
+  "scripts": {},
+  "dependencies": {
+    "@domainwatch/db": "workspace:*",
+    "@domainwatch/env": "workspace:*",
+    "better-auth": "catalog:",
+    "dotenv": "catalog:",
+    "zod": "catalog:"
+  },
+  "devDependencies": {
+    "@domainwatch/config": "workspace:*",
+    "typescript": "catalog:"
+  }
+}
