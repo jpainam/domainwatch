@@ -13,7 +13,6 @@
   "dependencies": {
     "@domainwatch/auth": "workspace:*",
     "@domainwatch/db": "workspace:*",
-    "@domainwatch/env": "workspace:*",
     "@trpc/client": "catalog:",
     "@trpc/server": "catalog:",
     "dotenv": "catalog:",

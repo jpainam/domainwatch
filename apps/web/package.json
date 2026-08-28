@@ -11,8 +11,6 @@
   "dependencies": {
     "@domainwatch/api": "workspace:*",
     "@domainwatch/auth": "workspace:*",
-    "@domainwatch/env": "workspace:*",
-    "@domainwatch/ui": "workspace:*",
     "@swc/helpers": "^0.5.23",
     "@tanstack/react-form": "^1.33.2",
     "@tanstack/react-query": "^5.101.4",
