@@ -1,3 +1,6 @@
+import Image from "next/image";
+import Link from "next/link";
+
 import { Confirmation } from "@/components/marketing/confirmation";
 import { Register } from "@/components/marketing/register";
 import { WatchForm } from "@/components/marketing/watch-form";
@@ -13,6 +16,17 @@ export default async function Home({
     // Centred while the page is short; once the register fills out, the column
     // simply grows past the fold.
     <main className="mx-auto flex min-h-svh max-w-2xl flex-col items-center justify-center px-5 py-20">
+      {/* `priority` because it sits above the fold and is the first thing
+          the page draws; the intrinsic size is 2x the rendered box. */}
+      <Image
+        src="/images/icon.png"
+        alt="Domainwatch"
+        width={128}
+        height={118}
+        priority
+        className="mb-6 h-16 w-auto"
+      />
+
       <h1 className="text-center text-4xl text-balance sm:text-5xl">
         Waiting for a domain?
       </h1>
@@ -41,7 +55,22 @@ export default async function Home({
       <Register />
 
       <footer className="mt-20 text-center text-xs text-muted-foreground">
-        One domain, one year, five dollars. Cancel any time.
+        <p>One domain, one year, five dollars. Cancel any time.</p>
+        <nav className="mt-3 flex items-center justify-center gap-x-3">
+          <Link
+            href="/terms"
+            className="transition-colors hover:text-foreground"
+          >
+            Terms
+          </Link>
+          <span aria-hidden>&middot;</span>
+          <Link
+            href="/privacy"
+            className="transition-colors hover:text-foreground"
+          >
+            Privacy
+          </Link>
+        </nav>
       </footer>
     </main>
   );

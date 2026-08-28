@@ -36,7 +36,7 @@ export async function Register() {
   if (rows.length === 0) return null;
 
   return (
-    <section className="mx-auto mt-16 w-full max-w-xl" aria-labelledby="register-heading">
+    <section className="mx-auto mt-16 w-full max-w-md" aria-labelledby="register-heading">
       <h2
         id="register-heading"
         className="text-center text-xs font-semibold tracking-[0.14em] text-muted-foreground uppercase"
